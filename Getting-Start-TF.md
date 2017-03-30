@@ -97,3 +97,62 @@ print(sess.run([W,b]))
 # > [array([-0.9999969], dtype=float32), array([ 0.99999082], dtype=float32)]
 
 ```
+
+```
+#! coding:utf-8
+"""
+Tensor Flow
+
+Getting Started With TensorFlow
+https://www.tensorflow.org/get_started/get_started
+
+"""
+
+import tensorflow as tf
+import numpy as np
+
+# Building the computational graph.
+# =================================
+
+# Linear Model
+# ============
+
+# Model parameters
+W = tf.Variable([.3], tf.float32)
+b = tf.Variable([-.3], tf.float32)
+x = tf.placeholder(tf.float32) # Input
+
+linear_model = W * x + b
+
+y = tf.placeholder(tf.float32) # Output
+
+loss = tf.reduce_sum(tf.square(linear_model - y))
+
+
+
+# tf.train API
+# ============
+
+optimizer = tf.train.GradientDescentOptimizer(0.01)
+
+train = optimizer.minimize(loss)
+
+# training data
+x_train = [1,2,3,4]
+y_train = [0,-1,-2,-3]
+
+# training loop
+init = tf.global_variables_initializer()
+sess = tf.Session()
+summary_writer = tf.summary.FileWriter('linear_data', graph_def=sess.graph_def)
+
+sess.run(init)
+
+for i in range(5000):
+    sess.run(train, {x:x_train, y:y_train})
+
+# evalute training accuracy
+curr_W, curr_b, curr_loss = sess.run([W, b, loss], {x:x_train, y:y_train})
+print("W:{}, b:{}, loss:{}".format(curr_W, curr_b, curr_loss))
+# > W:[-0.99999911], b:[ 0.99999744], loss:4.206412995699793e-12
+```
